@@ -27,7 +27,9 @@ This repo is a monorepo. Each directory under `packages/` is an independently-in
 
 ## Quick start for a consumer app
 
-In a fresh Laravel 12.41+ or 13.x app:
+In a fresh Laravel 12.41+ or 13.x app, on PHP 8.3, 8.4 or 8.5:
+
+> **Deploying to PHP 8.3?** Composer resolves for whatever PHP runs it. If you run `composer update` on 8.4+ it can pull Symfony 8 (which needs PHP ≥ 8.4.1), and that breaks on an 8.3 server. Pin the platform in your app's `composer.json`: `"config": {"platform": {"php": "8.3.0"}}`.
 
 ```bash
 composer require lornequinn/blog-core lornequinn/blog-markdown lornequinn/blog-mcp
